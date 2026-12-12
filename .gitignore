@@ -1,0 +1,10 @@
+.wrangler/
+node_modules/
+*.log
+.DS_Store
+app.js.bak-*
+.env*
+.dev.vars*
+*.pem
+*.key
+*.bak*

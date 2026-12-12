@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,18 +10,195 @@
 </head>
 <body>
   <main class="app-shell">
-    <header class="topbar"><div class="brand-mark" aria-hidden="true">☾</div><div><p class="eyebrow">رمضان يجمعنا</p><h1>روتين القرآن العائلي</h1></div><button class="icon-button" id="settingsButton" aria-label="الإعدادات">⚙</button></header>
-    <section class="greeting-card"><div><p class="eyebrow">كل يوم، صفحة جديدة معًا</p><h2 id="greeting">أهلًا يا عيلة 🌙</h2><p class="muted">استمعوا للقرآن سوا، وخلي لكل يوم علامة حلوة.</p></div><div class="moon-art" aria-hidden="true">☾</div></section>
-    <section class="daily-card" aria-labelledby="todayTitle"><div class="section-heading"><div><p class="eyebrow">جلسة النهارده</p><h2 id="todayTitle">اختاروا وردكم</h2></div><span class="pill" id="datePill">رمضان</span></div>
-      <div class="verse-panel"><div class="verse-meta"><span id="surahName">جاري تحميل السور</span><span id="ayahRange"></span></div><p class="verse-text" id="verseText">اختاروا سورة لبدء الاستماع.</p><p class="translation" id="verseTranslation"></p></div>
-      <div class="player-controls"><label class="field-label" for="surahSelect">السورة</label><select id="surahSelect"><option value="">تحميل السور…</option></select><button id="playButton" class="primary-button" disabled><span aria-hidden="true">▶</span> ابدأوا الاستماع</button><audio id="audioPlayer" preload="none"></audio><p class="status" id="playerStatus" role="status">التلاوة: مشاري العفاسي · Quran.com</p></div>
-      <div class="session-actions"><button id="completeButton" class="secondary-button" disabled>خلصنا وردنا ✓</button><span id="ayahCounter" class="muted small"></span></div>
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">☾</div>
+      <div class="brand-copy">
+        <p class="eyebrow" data-i18n="brandKicker">رمضان يجمعنا</p>
+        <h1 data-i18n="appTitle">روتين القرآن العائلي</h1>
+      </div>
+      <div class="header-tools">
+        <button class="toggle-btn" id="themeToggle" type="button" aria-label="الوضع الليلى" title="الوضع الليلى"><span id="themeIcon">🌙</span><span class="toggle-label" id="themeLabel" data-i18n="nightMode">ليلى</span></button>
+        <button class="toggle-btn" id="langToggle" type="button" aria-label="English" title="English"><span class="toggle-label" id="langLabel">EN</span></button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="الشاشات" data-i18n-aria="navAria">
+      <a href="#child" data-view="child"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><b data-i18n="navChild">الطفل</b></a>
+      <a href="#mother" data-view="mother"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c-3.5 0-6 2.5-6 6v4l-2 4h16l-2-4V9c0-3.5-2.5-6-6-6z"/><path d="M9 21h6"/></svg></span><b data-i18n="navMother">الأم</b></a>
+      <a href="#lanterns" data-view="lanterns"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M8 5h8c2 2 3 4 3 7s-1 5-3 7H8c-2-2-3-4-3-7s1-5 3-7zM9 19v2h6v-2"/></svg></span><b data-i18n="navLanterns">الفوانيس</b></a>
+      <a href="#box" data-view="box"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-3-5 0 .5 1.5 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1.5-3 1-5 0z"/></svg></span><b data-i18n="navBox">الصندوق</b><b id="giftBadge" class="badge" hidden>0</b></a>
+      <a href="#games" data-view="games"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M15.5 11.5h.01M18 13.5h.01"/></svg></span><b data-i18n="navGames">ألعاب</b></a>
+    </nav>
+
+    <section class="view" id="view-child" data-view="child">
+      <div class="greeting-card"><div><p class="eyebrow" data-i18n="greetKicker">كل يوم، صفحة جديدة معًا</p><h2 id="greeting">أهلًا يا عيلة 🌙</h2><p class="muted" id="childHello">اختار اسمك واستمع معانا.</p></div><div class="moon-art" aria-hidden="true">☾</div></div>
+
+      <div class="daily-card family-card" id="joinCard">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="joinKicker">العيلة سوا</p><h2 data-i18n="joinTitle">ادخل كود العيلة</h2></div><span class="pill">🔑</span></div>
+        <p class="muted small" data-i18n="joinHint">خد الكود من ماما واكتبه هنا، واكتب اسمك، وبكده فانوسك ينوّر عندها.</p>
+        <div class="player-controls">
+          <label class="field-label" for="joinCode" data-i18n="joinCodeLabel">كود العيلة</label>
+          <input id="joinCode" class="code-input" maxlength="6" inputmode="latin" autocomplete="off" placeholder="ABC123" dir="ltr">
+          <label class="field-label" for="joinName" data-i18n="joinNameLabel">اسمك</label>
+          <input id="joinName" maxlength="20" autocomplete="off" placeholder="يوسف">
+          <button id="joinButton" class="primary-button" type="button" data-i18n="joinButton">انضم للعيلة</button>
+          <p class="status" id="joinStatus" role="status"></p>
+        </div>
+      </div>
+
+      <div class="daily-card family-card joined-card" id="joinedCard" hidden>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="joinedKicker">أنت معانا</p><h2 id="joinedTitle">عيلة</h2></div><span class="pill" id="joinedCode" dir="ltr">—</span></div>
+        <p class="muted small" id="joinedNote"></p>
+        <button id="leaveButton" class="secondary-button small-btn" type="button" data-i18n="leaveButton">اخرج من العيلة</button>
+      </div>
+
+      <details class="daily-card companion-card" id="hakimCompanion" hidden>
+        <summary><span id="companionTitle">حكيم رفيق الرحلة</span><span class="companion-badge" id="companionBadge"></span></summary>
+        <div class="companion-story">
+          <img src="/assets/hakim-eid.jpg" width="56" height="56" alt="" decoding="async">
+          <p id="companionLine"></p>
+        </div>
+        <p class="companion-prompt" id="companionPrompt"></p>
+        <button class="primary-button" type="button" id="companionStart">ابدأ يومي</button>
+      </details>
+
+      <div class="daily-card day-card" id="dayCard" tabindex="-1">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="dayKicker">فانوس النهارده</p><h2 data-i18n="dayTitle">فانوسك النهارده</h2></div><span class="pill" id="dayScorePill">٠ من ٣</span></div>
+        <div class="day-body">
+          <div class="day-lamp lvl-0" id="dayLamp"></div>
+          <ul class="day-tasks" id="dayTasks"></ul>
+        </div>
+        <p class="muted small" id="dayHint"></p>
+      </div>
+
+      <div class="daily-card kid-card" aria-labelledby="todayTitle">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="todayKicker">جلسة النهارده</p><h2 id="todayTitle" data-i18n="todayTitle">نسمع القرآن سوا</h2></div><span class="pill" id="datePill">رمضان</span></div>
+        <div class="verse-panel"><div class="verse-meta"><span id="surahName">جاري تحميل السور</span><span id="ayahRange"></span></div><p class="verse-text" id="verseText" data-i18n="versePlaceholder">اختاروا سورة لبدء الاستماع.</p><p class="translation" id="verseTranslation"></p></div>
+        <audio id="audioPlayer" preload="none"></audio>
+        <button id="playButton" class="primary-button big-play" disabled><span aria-hidden="true">▶</span><span data-i18n="playButton">اسمع الآية</span></button>
+        <p class="status" id="playerStatus" role="status" data-i18n="playerIdle">التلاوة: مشاري العفاسي · Quran.com</p>
+        <div class="session-actions"><button id="completeButton" class="secondary-button" disabled data-i18n="completeButton">خلصنا، نوّر فانوسي</button><span id="ayahCounter" class="muted small"></span></div>
+      </div>
+
+      <div class="daily-card activity-card">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="actsKicker">خطوات صغيرة</p><h2 data-i18n="actsTitle">نشاطات تنوّر فانوسك</h2></div><span class="pill" id="lanternCountPill">٠</span></div>
+        <p class="field-label" id="prayTitleLabel">صلوات النهارده</p>
+        <div class="pray-row" id="prayRow"></div>
+        <div class="act-row">
+          <button id="msgHeardButton" class="act-button" type="button" hidden><span aria-hidden="true">💌</span><b data-i18n="msgHeardButton">سمعت رسالة ماما</b></button>
+        </div>
+        <div class="mama-message" id="mamaMessage" hidden><p class="eyebrow" data-i18n="mamaMessageKicker">رسالة من ماما</p><p id="mamaMessageText"></p></div>
+        <p class="status" id="actStatus" role="status"></p>
+      </div>
+
+      <div class="daily-card cert-card" id="certCard">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="certKicker">شهادتك</p><h2 data-i18n="certTitle">شهادة رحلة رمضان</h2></div><span class="pill" id="certPill" data-i18n="certPillPreview">معاينة</span></div>
+        <p class="muted small" id="certHint" data-i18n="certHint">اعرض شهادتك من دلوقتي. آخر يوم رمضان هتظهر باسمك ومعاها تكبيرات العيد.</p>
+        <button id="certButton" class="primary-button" type="button" data-i18n="certButton">اعرض شهادتي</button>
+        <a id="buntingButton" class="secondary-button decor-link" href="/decor-bunting" target="_blank" rel="noopener" data-i18n="certBunting">زينة رمضان للقص</a>
+      </div>
+
+      <a class="mini-lanterns" href="#lanterns" aria-label="فوانيسي"><span class="eyebrow" data-i18n="miniLanterns">فوانيسي</span><span id="miniLanterns" class="mini-row"></span></a>
     </section>
-    <section class="progress-section"><div class="section-heading"><div><p class="eyebrow">خطوة بخطوة</p><h2>رحلتنا مع القرآن</h2></div><span class="streak" id="streakCount">✨ ٠ أيام</span></div><div class="progress-grid" id="progressGrid" aria-label="أيام الاستماع"></div><p class="muted small" id="progressSummary">كل استماع علامة جميلة في رحلة العيلة.</p></section>
-    <section class="iftar-card"><div class="iftar-icon" aria-hidden="true">🌅</div><div class="iftar-copy"><p class="eyebrow">موعد الإفطار</p><h2 id="iftarTime">نحسب ميعاد المغرب…</h2><p id="countdown" class="muted">الموعد حسب القاهرة</p></div><span class="sparkle" aria-hidden="true">✦</span></section>
-    <footer><p>صُمّم للعيلة، يومًا بعد يوم 🤍</p><p class="footer-links"><a href="/privacy.html">الخصوصية</a><span>·</span><a href="/terms.html">الشروط</a><span>·</span><a href="/credits.html">المصادر</a></p></footer>
+
+    <section class="view" id="view-mother" data-view="mother" hidden>
+      <div class="daily-card">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="motherKicker">للأم</p><h2 data-i18n="codeTitle">كود العيلة</h2></div><span class="pill">🔑</span></div>
+        <div id="codeEmpty">
+          <p class="muted small" data-i18n="codeHint">اعملي كود للعيلة مرة واحدة، واكتبيه لكل طفل على جهازه. بعد كده كل فانوس ينوّر عند طفلك يبان عندك هنا.</p>
+          <button id="createCodeButton" class="primary-button" type="button" data-i18n="createCode">اعملي كود العيلة</button>
+          <p class="status" id="codeStatus" role="status"></p>
+        </div>
+        <div id="codeReady" hidden>
+          <div class="code-display" id="codeDisplay" dir="ltr">—</div>
+          <div class="code-actions">
+            <button id="copyCodeButton" class="secondary-button" type="button" data-i18n="copyCode">انسخي الكود</button>
+            <button id="newCodeButton" class="secondary-button small-btn" type="button" data-i18n="newCode">كود جديد</button>
+          </div>
+          <p class="muted small" data-i18n="codeShare">اكتبي الكود ده على جهاز كل طفل: صفحة الطفل ← «ادخل كود العيلة».</p>
+          <p class="status" id="codeStatus2" role="status"></p>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="kidsKicker">متابعة مباشرة</p><h2 data-i18n="kidsTitle">أطفالك والفوانيس</h2></div><span class="streak" id="streakCount">٠ فانوس</span></div>
+        <div id="childProgress" class="child-progress"></div>
+        <p class="muted small" id="progressSummary" data-i18n="kidsEmpty">لسه مفيش أطفال. ابعتي الكود لطفلك يدخل بيه.</p>
+      </div>
+
+      <div class="daily-card">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="msgKicker">كلمة حلوة</p><h2 data-i18n="msgTitle">رسالة لطفلك</h2></div><span class="pill">💌</span></div>
+        <div class="player-controls">
+          <input id="messageInput" maxlength="120" autocomplete="off" placeholder="ربنا يبارك فيك يا حبيبي 🤍">
+          <p class="muted small" id="currentMessage"></p>
+          <button id="sendMessageButton" class="primary-button" type="button" data-i18n="sendMessage">ابعتيله الرسالة</button>
+          <p class="status" id="messageStatus" role="status"></p>
+        </div>
+      </div>
+
+      <div class="daily-card">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="settingsKicker">إعدادات</p><h2 data-i18n="settingsTitle">اسم العيلة والمغرب</h2></div></div>
+        <div class="player-controls">
+          <label class="field-label" for="familyName" data-i18n="familyNameLabel">اسم العيلة</label><input id="familyName" maxlength="28" placeholder="عيلة النور" autocomplete="off">
+          <label class="field-label" for="surahSelect" data-i18n="surahLabel">السورة اللي هنسمعها</label><select id="surahSelect"><option value="">تحميل السور…</option></select>
+          <label class="field-label" for="cityInput" data-i18n="cityLabel">المدينة لموعد المغرب</label><input id="cityInput" maxlength="48" value="Cairo" autocomplete="off">
+          <button id="saveSettings" class="secondary-button" type="button" data-i18n="saveSettings">حفظ الإعدادات</button>
+          <p class="muted small" id="saveNote" data-i18n="saveNote">الكود والفوانيس محفوظين على السيرفر، فيتقدروا تشوفوهم من أى جهاز بنفس الكود.</p>
+        </div>
+      </div>
+
+      <div class="iftar-card"><div class="iftar-icon" aria-hidden="true">🌅</div><div class="iftar-copy"><p class="eyebrow" data-i18n="iftarKicker">موعد الإفطار</p><h2 id="iftarTime">نحسب ميعاد المغرب…</h2><p id="countdown" class="muted">الموعد حسب القاهرة</p></div><span class="sparkle" aria-hidden="true">✦</span></div>
+    </section>
+
+    <section class="view" id="view-lanterns" data-view="lanterns" hidden>
+      <div class="lantern-hero"><p class="eyebrow">فوانيس <span id="lanternOwner"></span></p><h2 id="lanternTitle" data-i18n="lanternTitle">كل استماع بينوّر فانوس</h2><p class="muted" id="lanternSub"></p></div>
+      <div class="day-panel" id="lanternGrid" aria-label="فانوس النهارده"></div>
+    </section>
+
+    <section class="view" id="view-box" data-view="box" hidden>
+      <div class="box-card"><p class="eyebrow" data-i18n="boxKicker">صندوق المفاجآت</p><h2 id="boxTitle" data-i18n="boxTitle">افتح هديتك بعد الاستماع</h2><button id="giftBox" class="gift-box" aria-label="افتح صندوق المفاجآت" type="button"><svg viewBox="0 0 120 130" width="170" height="184" aria-hidden="true"><g class="gift-lid"><rect x="12" y="34" width="96" height="26" rx="6" fill="#d6563a"/><rect x="54" y="34" width="12" height="26" fill="#f6d98a"/><path d="M60 34c-6-20-28-22-26-8 1 8 16 8 26 8zM60 34c6-20 28-22 26-8-1 8-16 8-26 8z" fill="none" stroke="#f6d98a" stroke-width="7" stroke-linecap="round"/></g><g class="gift-body"><rect x="20" y="60" width="80" height="62" rx="6" fill="#e9745a"/><rect x="54" y="60" width="12" height="62" fill="#f6d98a"/></g></svg></button><p class="status" id="boxStatus" role="status" data-i18n="boxStatusIdle">خلّصوا جلسة استماع الأول.</p></div>
+      <div class="tafsir-card" id="tafsirCard" hidden><p class="eyebrow" data-i18n="tafsirKicker">تفسير مبسّط لآخر آيات سمعتوها</p><div id="tafsirList"></div><p class="muted small" data-i18n="tafsirSource">المصدر: التفسير الميسر عبر Quran.com API (api.quran.com). التفسير للتبسيط ولا يغني عن سؤال أهل العلم.</p></div>
+    </section>
+
+    <section class="view" id="view-games" data-view="games" hidden>
+      <div class="daily-card">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="gamesKicker">جزيرة الألعاب</p><h2 data-i18n="gamesTitle">العب مع حكيم</h2></div><span class="pill">🏝️</span></div>
+        <p class="muted small" data-i18n="gamesHint">ألعاب حكيم التعليمية من جزيرة الألعاب، كل لعبة بتفتح فى تاب جديد على موقعها.</p>
+        <div class="games-grid" id="gamesGrid"></div>
+        <p class="muted small games-foot"><a id="gamesAllLink" href="https://arabic.hakimkids.com/games/" target="_blank" rel="noopener" data-i18n="gamesAll">كل الألعاب على جزيرة الألعاب ↗</a></p>
+      </div>
+    </section>
+
+    <footer><p data-i18n="footerNote">صُمّم للعيلة، يومًا بعد يوم 🤍</p><p class="footer-links"><a href="/privacy.html" data-i18n="privacy">الخصوصية</a><span>·</span><a href="/terms.html" data-i18n="terms">الشروط</a><span>·</span><a href="/credits.html" data-i18n="credits">المصادر</a></p></footer>
+
+  <section class="cert-view" id="certView" hidden>
+    <div class="cert-box">
+      <button class="cert-close" id="certClose" type="button" aria-label="اقفل">✕</button>
+      <p class="eyebrow" id="certMode">معاينة</p>
+      <h2 id="certHead" data-i18n="certHead">شهادة إتمام</h2>
+      <p class="cert-sub" id="certSub" data-i18n="certSub">روتين القرآن العائلي · رمضان</p>
+      <div class="cert-lamps" id="certLamps" aria-hidden="true"></div>
+      <div class="hakim-slot" id="hakimSlot">
+        <img id="hakimImg" alt="" hidden>
+        <span id="hakimPlaceholder" data-i18n="certHakimSlot">صورة حكيم بلبس العيد تتحط هنا</span>
+      </div>
+      <div class="cert-photo-row">
+        <button id="certPickPhoto" class="secondary-button small-btn" type="button" data-i18n="certPhotoAdd">ارفع صورة الطفل</button>
+        <button id="certClearPhoto" class="secondary-button small-btn" type="button" data-i18n="certPhotoClear" hidden>شيل الصورة</button>
+        <input id="certPhotoInput" type="file" accept="image/*" hidden>
+      </div>
+      <p class="cert-name" id="certName">—</p>
+      <p class="cert-line" id="certLine"></p>
+      <p class="cert-date" id="certDate"></p>
+      <button id="takbeerButton" class="secondary-button" type="button" data-i18n="certTakbeer">شغّل تكبيرات العيد</button>
+      <button id="certPrint" class="primary-button" type="button" data-i18n="certPrint">اطبع الشهادة / احفظ PDF</button>
+      <p class="cert-lock" id="certLock" data-i18n="certLockNote">الطباعة والحفظ PDF هيتفتحوا آخر يوم رمضان 🌙</p>
+      <audio id="takbeerAudio" preload="none"></audio>
+      <p class="status" id="certStatus"></p>
+    </div>
+  </section>
   </main>
-  <dialog id="settingsDialog"><form method="dialog" class="settings-card"><button class="dialog-close" aria-label="إغلاق">×</button><p class="eyebrow">الإعدادات</p><h2>إعداد العيلة</h2><label class="field-label" for="familyName">اسم العيلة</label><input id="familyName" maxlength="28" placeholder="عيلة النور" autocomplete="off"><label class="field-label" for="cityInput">المدينة لموعد المغرب</label><input id="cityInput" maxlength="48" value="Cairo" autocomplete="off"><p class="muted small">التقدم محفوظ على هذا الجهاز فقط. لا يوجد حساب أو مزامنة بين الأجهزة.</p><button id="saveSettings" class="primary-button">حفظ</button></form></dialog>
+  <script src="/companion.js" defer></script>
   <script src="/app.js" defer></script>
 </body>
 </html>
