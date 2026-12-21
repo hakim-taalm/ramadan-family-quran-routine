@@ -484,7 +484,8 @@ function startReading() {
   $('#timer').textContent = '٠:٠٠';
   show('s-read');
   state.listenUI = state.listenUI || listenBadge($('#ayahs'));
-  state.listenUI.show();
+  // جوه نور حكيم مؤشر واحد بس: نقطة التسجيل أعلى النص
+  if (!state.embed) state.listenUI.show();
 
   state.engine.onText = (all) => {
     const clean = stripRitual(all, state.flat);

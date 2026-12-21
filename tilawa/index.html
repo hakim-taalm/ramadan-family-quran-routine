@@ -27,6 +27,8 @@
   /* جوه التطبيق: مفيش زرار رجوع عايم، والمخرج الوحيد «تم»؛ والنتيجة بألوان التطبيق */
   body.embed .backfab,body.embed .back-btn,body.embed [class*="backfab"]{display:none !important}
   body.embed .score .num{color:#2f6b4f !important}
+  body.embed .rec-dot{background:#3d7a5c !important;box-shadow:0 0 0 3px #3d7a5c26 !important;animation:embedrec 1.5s infinite}
+  @keyframes embedrec{0%,100%{box-shadow:0 0 0 3px #3d7a5c26}50%{box-shadow:0 0 0 7px #3d7a5c12}}
   body.embed #again{background:linear-gradient(160deg,#3d7a5c,#2f6b4f) !important;color:#fff !important;
     border:0 !important;box-shadow:0 8px 20px #2f6b4f33 !important;font-weight:800}
   body.embed #again,body.embed #other{width:100%;margin-top:10px;display:block;padding:15px;font-size:17px;border-radius:16px}
