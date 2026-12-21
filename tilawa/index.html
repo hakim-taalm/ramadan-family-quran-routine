@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#5b21b6">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=7.58">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#312e81">
+<title>تلاوة · حكيم</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%235b21b6%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/exam/exam.css?v=7.58">
+<link rel="stylesheet" href="/tilawa/tilawa.css?v=7.58">
+<link rel="stylesheet" href="/exam/wordcolors.css?v=7.58">
+<style id="noor-embed">
+  body.embed .xbar{display:none !important}
+  body.embed .xapp{padding-top:8px !important}
+  body.embed .backfab{top:8px !important}
+  body.embed .navbottom,body.embed .navbar,body.embed nav.bottom,body.embed .sitenav,body.embed .foot{display:none !important}
+  body.embed .xapp{padding-bottom:12px !important}
+</style>
+</head>
+<body>
+<div class="xapp">
+  <header class="xbar">
+    <a class="logolink" href="https://hakimkids.com/" aria-label="موقع حكيم الرئيسي"><img src="/exam/logo.png" alt="حكيم"></a>
+    <div class="ttl">تلاوة<small>اقرأ ونصحّح لك كلمة بكلمة</small></div>
+  </header>
+
+  <section class="scr on" id="s-pick">
+    <div class="card">
+      <h2>ماذا نقرأ اليوم؟</h2>
+      <label class="f" for="surah">السورة</label>
+      <select id="surah"></select>
+      <div class="row2">
+        <div>
+          <label class="f" for="fromA">من الآية</label>
+          <select id="fromA"></select>
+        </div>
+        <div>
+          <label class="f" for="toA">إلى الآية</label>
+          <select id="toA"></select>
+        </div>
+      </div>
+      <p class="hint" id="rangeInfo">—</p>
+      <div id="repeatBox">
+        <label class="f" for="repeat" id="repeatLabel">عدد مرات التكرار (كل مرة: الشيخ يقرأ ثم تقرأ)</label>
+        <select id="repeat">
+          <option value="1">مرة واحدة</option>
+          <option value="2">مرتان</option>
+          <option value="3">ثلاث مرات</option>
+          <option value="5">خمس مرات</option>
+        </select>
+        <p class="hint" id="repeatHint">تتكرر الحلقة (الشيخ يقرأ ثم تقرأ) بعدد المرات المختار، وتُحسب أفضل محاولة لكل آية.</p>
+      </div>
+      <div class="modes" id="modeRow">
+        <button type="button" class="mode on" data-auto="0">قراءة حرة</button>
+        <button type="button" class="mode" data-auto="1">تلاوة تلقائية</button>
+      </div>
+      <p class="hint" id="modeNote">تلاوة تلقائية: يقرأ الشيخ الآية، ثم يُفتح الميكروفون بعد انتهاء التلاوة ليقرأ المستخدم بنفسه، دون أي أزرار.</p>
+      <div style="margin-top:16px">
+        <button class="btn" id="go">ابدأ</button>
+      </div>
+      <p class="hint">يتحوّل صوتك إلى نص داخل جهازك، ولا يُرسل إلى أي جهة. اقرأ في مكان هادئ.</p>
+    </div>
+  </section>
+
+  <section class="scr" id="s-prep">
+    <div class="card">
+      <h2>تجهيز الميكروفون</h2>
+      <p class="hint" id="prepText">ستقرأ الآيات التي اخترتها. عند الانتهاء اضغط «انتهيت».</p>
+      <div class="bar" id="modelBar"><i></i></div>
+      <p class="hint" id="modelNote">يُحمَّل محرّك الاستماع مرة واحدة، ثم يُحفظ على جهازك.</p>
+      <div class="miccheck">
+        <div class="micmeter"><i id="micLevel"></i></div>
+        <p class="hint" id="micState">نتحقق من الميكروفون… تحدّث بصوت عادي.</p>
+      </div>
+      <div style="margin-top:16px">
+        <button class="btn" id="start" disabled>ابدأ القراءة</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scr" id="s-read">
+    <div class="card">
+      <div class="readhead">
+        <span class="rec-dot" id="recDot"></span>
+        <span id="readMeta">جارٍ التسجيل…</span>
+        <span class="timer-sm" id="timer">٠:٠٠</span>
+      </div>
+      <p class="hint" id="autoStatus"></p>
+      <p class="hint" id="audioOfflineNote" style="display:none">الصوت غير متاح دون إنترنت — يمكنك القراءة دون سماع.</p>
+      <div class="ayahs live" id="ayahs"></div>
+      <div style="margin-top:14px">
+        <button class="btn red" id="finish">انتهيت</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scr" id="s-done">
+    <div class="card">
+      <div class="score">
+        <div class="num" id="scoreNum">٠<small>٪</small></div>
+        <div class="sub" id="scoreSub"></div>
+      </div>
+      <div class="words" id="words"></div>
+      <div class="ayahs" id="ayahsDone" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <button class="btn" id="again">أعد قراءة الآيات نفسها</button>
+      <button class="btn ghost" id="other">تغيير السورة أو الآيات</button>
+    </div>
+  </section>
+
+  <section class="scr" id="s-error">
+    <div class="err" id="errBox"></div>
+    <button class="btn ghost" id="back" style="margin-top:14px">رجوع</button>
+  </section>
+
+  <footer class="foot">
+    <a href="https://tasmee.hakimkids.com">تسميع القرآن من حكيم</a>
+  </footer>
+</div>
+
+<script>
+  // لازم قبل تحميل موديل wasm
+  var Module = {};
+  var MODEL_BASE_URL = 'https://huggingface.co/Abdou/quran-asr-small/resolve/main';
+  window.__MODEL_BASE_URL = MODEL_BASE_URL;
+  window.__MODEL_FILES = { model: 'model.int8.onnx', tokens: 'tokens.txt' };
+  window.__WASM_BASE_URL = 'https://cdn.jsdelivr.net/npm/speech-asr@1.1.6/src/lib';
+  Module.getPreloadedPackage = function () { return new ArrayBuffer(0); };
+  Module.locateFile = function (path) { return window.__WASM_BASE_URL + '/' + path; };
+  Module.onRuntimeInitialized = function () {
+    window.__moduleReady = true;
+    if (window.__onModuleReady) window.__onModuleReady();
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/speech-asr@1.1.6/src/lib/sherpa-onnx-asr.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/speech-asr@1.1.6/src/lib/sherpa-onnx-wasm-main-asr.js"></script>
+<script type="module" src="/tilawa/tilawa.js?v=7.58"></script>
+
+<script>
+/* Noor Hakim bridge: tell the parent app when a reading is finished. */
+(function () {
+  var params = new URLSearchParams(location.search);
+  if (params.has('embed')) document.body.classList.add('embed');
+  var sent = false;
+  function digit(ch) { var i = '٠١٢٣٤٥٦٧٨٩'.indexOf(ch); return i < 0 ? ch : String(i); }
+  function report() {
+    if (sent) return;
+    var sel = document.querySelector('#surah');
+    var n = sel ? Number(sel.value) : 0;
+    var name = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent.trim() : '';
+    var scoreEl = document.querySelector('#scoreNum');
+    var raw = scoreEl ? scoreEl.textContent : '';
+    var pct = parseInt(String(raw).split('').map(digit).join('').replace(/[^0-9]/g, ''), 10);
+    if (isNaN(pct)) pct = 0;
+    sent = true;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'noor:tilawa-done', surah: n, name: name, pct: pct }, location.origin);
+    }
+  }
+  function watch() {
+    var target = document.querySelector('#s-done');
+    if (!target) return false;
+    var obs = new MutationObserver(function () {
+      if (target.classList.contains('on')) { obs.disconnect(); setTimeout(report, 500); }
+    });
+    obs.observe(target, { attributes: true, attributeFilter: ['class'] });
+    if (target.classList.contains('on')) setTimeout(report, 500);
+    return true;
+  }
+  if (!watch()) {
+    var body = new MutationObserver(function () { if (watch()) body.disconnect(); });
+    body.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+</body>
+</html>

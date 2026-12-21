@@ -1,0 +1,17 @@
+{
+  "name": "روتين القرآن العائلي | Noor Hakim",
+  "short_name": "نور حكيم",
+  "description": "روتين قرآني عائلي بسيط في رمضان",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f0df",
+  "theme_color": "#f7f0df",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "/assets/hakim-eid.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/assets/hakim-eid.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" }
+  ]
+}

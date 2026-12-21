@@ -1,0 +1,64 @@
+/* صفحة تلاوة: نفس هوية الامتحان + تنسيق الآيات والكلمات */
+
+.readhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.rec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d64545;
+  box-shadow: 0 0 0 0 rgba(214, 69, 69, .5);
+  animation: recpulse 1.4s infinite;
+}
+@keyframes recpulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 69, 69, .45); }
+  50% { box-shadow: 0 0 0 8px rgba(214, 69, 69, 0); }
+}
+.timer-sm { margin-inline-start: auto; font-family: ui-monospace, Menlo, monospace; }
+
+.ayahs.live {
+  max-height: none;
+  font-size: 23px;
+  line-height: 2.4;
+}
+.ayah {
+  display: block;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.ayah:last-child { border-bottom: 0; }
+.ayah .an {
+  display: inline-block;
+  min-width: 26px;
+  height: 26px;
+  line-height: 26px;
+  text-align: center;
+  border-radius: 50%;
+  background: #eef0ff;
+  color: var(--purple);
+  font-family: "Cairo", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  margin-inline-start: 6px;
+}
+
+.ayahs .word {
+  border-radius: 8px;
+  padding: 1px 3px;
+  transition: background .15s ease, color .15s ease;
+}
+
+#ayahsDone { font-size: 20px; }
+
+.modes{display:flex;gap:8px;margin:12px 0 6px}
+.modes .mode{flex:1;padding:10px 8px;border-radius:12px;border:1px solid #e5e7eb;background:#fff;
+ font:inherit;font-size:14px;color:#4b5563;cursor:pointer}
+.modes .mode.on{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6;font-weight:600}
+#autoStatus{min-height:20px;text-align:center;font-weight:600;color:#5b21b6;margin:8px 0 0}
