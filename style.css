@@ -384,7 +384,8 @@ html[data-theme="night"] .games-icon{background:#332c1b}
 .record-button{border:0;background:linear-gradient(160deg,#3d7a5c,#2f6b4f);color:#fff;font-weight:800;box-shadow:var(--shadow)}
 .record-button .rec-dot{width:12px;height:12px;border-radius:50%;background:#ff6b5b;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
 .record-button[aria-pressed="true"]{background:linear-gradient(160deg,#b4442f,#963726)}
-#readWrap{margin-top:14px}
+#readWrap{margin-top:14px;scroll-margin-top:96px}
+#readWrap iframe{display:block}
 
 /* header: drawn theme icon, and a title that wraps instead of truncating */
 .theme-ico{display:grid;place-items:center;line-height:0}

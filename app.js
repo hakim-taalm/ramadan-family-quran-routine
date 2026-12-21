@@ -795,6 +795,7 @@ window.noorTilawaDone = async (name, pct) => {
   const day = localDay();
   if (score >= 50) day.quran = true;
   renderBox(); renderLanterns(); renderAll();
+  try { $('readWrap').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* تجاهل */ }
   if (score >= 50) {
     $('playerStatus').textContent = t('readDone');
     if (state.child) {

@@ -22,8 +22,15 @@
   body.embed #finish{background:linear-gradient(160deg,#3d7a5c,#2f6b4f) !important;color:#fff !important;
     border:0 !important;box-shadow:0 8px 20px #2f6b4f33 !important;font-weight:800}
   body.embed #finish:active{transform:translateY(1px)}
-  body.embed #again,body.embed #other{width:100%;margin-top:10px}
-  body.embed #other{background:transparent !important;border:1px solid #cfd8d2 !important;color:#3d7a5c !important}
+  body.embed #doneAyahHead{display:block !important;text-align:center;margin:16px 0 4px;font-weight:700}
+  #words[hidden]{display:none !important}
+  /* جوه التطبيق: مفيش زرار رجوع عايم، والمخرج الوحيد «تم»؛ والنتيجة بألوان التطبيق */
+  body.embed .backfab,body.embed .back-btn,body.embed [class*="backfab"]{display:none !important}
+  body.embed .score .num{color:#2f6b4f !important}
+  body.embed #again{background:linear-gradient(160deg,#3d7a5c,#2f6b4f) !important;color:#fff !important;
+    border:0 !important;box-shadow:0 8px 20px #2f6b4f33 !important;font-weight:800}
+  body.embed #again,body.embed #other{width:100%;margin-top:10px;display:block;padding:15px;font-size:17px;border-radius:16px}
+  body.embed #other{background:#fff !important;border:2px solid #3d7a5c !important;color:#2f6b4f !important;font-weight:800}
 </style>
 </head>
 <body>
@@ -109,8 +116,9 @@
         <div class="num" id="scoreNum">٠<small>٪</small></div>
         <div class="sub" id="scoreSub"></div>
       </div>
-      <div class="words" id="words"></div>
-      <div class="ayahs" id="ayahsDone" style="margin-top:14px"></div>
+      <div class="words" id="words" hidden></div>
+      <p class="hint" id="doneAyahHead">النتيجة آية بآية</p>
+      <div class="ayahs" id="ayahsDone"></div>
     </div>
     <div class="card">
       <button class="btn" id="again">أعد قراءة الآيات نفسها</button>
