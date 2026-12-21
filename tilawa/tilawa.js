@@ -14,7 +14,8 @@ registerPWA();
 import { ayahAudioUrl } from '/exam/ayah-audio.js?v=7.58';
 import { growthMeter } from '/exam/growth.js?v=7.58';
 
-const LIVE_GROWTH_CAP = 4.3; // أثناء القراءة بتوصل لحد ما قبل التفتّح الكامل
+const LIVE_GROWTH_CAP = 4.3;
+const PARAMS = new URLSearchParams(location.search); // أثناء القراءة بتوصل لحد ما قبل التفتّح الكامل
 const $ = (s) => document.querySelector(s);
 const ar = (v) => String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
 
@@ -37,6 +38,7 @@ const state = {
   autoAbort: false,
   ready: false,
   micLive: false,
+  embed: false,
 };
 
 function show(id) {
@@ -575,7 +577,7 @@ function wire() {
   $('#finish').addEventListener('click', finishReading);
   $('#again').addEventListener('click', () => { prepare(); });
   $('#other').addEventListener('click', () => show('s-pick'));
-  $('#back').addEventListener('click', () => show('s-pick'));
+  $('#back').addEventListener('click', () => (state.embed ? prepare() : show('s-pick')));
 }
 
 async function boot() {
@@ -587,6 +589,34 @@ async function boot() {
   }
   fillSurahs();
   fillAyahs();
+  applyEmbedParams();
+}
+
+// وضع التضمين: الصفحة بتتفتح جوه نور حكيم على سورة محددة، من غير شاشة اختيار،
+// وبتجهّز الميكروفون والمحرّك على طول. لو الميكروفون مرفوض، زرار «حاول مرة أخرى» بيحاول تاني.
+function applyEmbedParams() {
+  if (!PARAMS.has('embed')) return;
+  state.embed = true;
+  document.body.classList.add('embed');
+  const total = (state.quran && state.quran.n && state.quran.n.length) || 114;
+  const n = Number(PARAMS.get('surah'));
+  if (n >= 1 && n <= total) {
+    $('#surah').value = String(n);
+    fillAyahs();
+    const verses = versesOf(n).length || 1;
+    const from = Number(PARAMS.get('from'));
+    const to = Number(PARAMS.get('to'));
+    if (from >= 1) $('#fromA').value = String(Math.min(from, verses));
+    if (to >= 1) $('#toA').value = String(Math.min(to, verses));
+    updateInfo();
+  }
+  const back = $('#back');
+  if (back) back.textContent = 'حاول مرة أخرى';
+  const other = $('#other');
+  if (other) other.style.display = 'none';
+  const again = $('#again');
+  if (again) again.textContent = 'اقرأ تاني';
+  setTimeout(() => { prepare(); }, 80);
 }
 
 boot();

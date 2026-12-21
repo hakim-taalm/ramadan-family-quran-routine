@@ -32,6 +32,8 @@
  <a href="#lanterns" data-view="lanterns"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M8 5h8c2 2 3 4 3 7s-1 5-3 7H8c-2-2-3-4-3-7s1-5 3-7zM9 19v2h6v-2"/></svg></span><b data-i18n="navLanterns">الفوانيس</b></a>
  <a href="#box" data-view="box"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-3-5 0.5 1.5 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1.5-3 1-5 0z"/></svg></span><b data-i18n="navBox">الصندوق</b><b id="giftBadge" class="badge" hidden>0</b></a>
  <a href="#tilawa" data-view="tilawa"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h7M8 11h7"/></svg></span><b>التلاوة</b></a>
+ <a href="#games" data-view="games"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M15.5 11.5h.01M18 13.5h.01"/></svg></span><b data-i18n="navGames">الألعاب</b></a>
+ <a href="#cert" data-view="cert"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-2.5L17 22l-1.5-7.5"/></svg></span><b data-i18n="navCert">شهادتك</b></a>
 
  </nav>
 
@@ -107,7 +109,14 @@
  <div class="big-body" id="tilawaBody"><div class="big-inner">
  <div class="verse-panel"><div class="verse-meta"><span id="surahName">جاري تحميل السور</span><span id="ayahRange"></span></div><p class="verse-text" id="verseText" data-i18n="versePlaceholder">اختر سورة لبدء الاستماع.</p><p class="translation" id="verseTranslation"></p></div>
  <audio id="audioPlayer" preload="none"></audio>
- <button id="playButton" class="primary-button big-play" disabled><span aria-hidden="true">▶</span><span data-i18n="playButton">اسمع الآية</span></button>
+ <div class="dual-actions">
+ <button id="playButton" class="primary-button" disabled><span aria-hidden="true">▶</span><span data-i18n="playButton">اسمع الآية</span></button>
+ <button id="readButton" class="record-button" type="button" aria-pressed="false"><span class="rec-dot" aria-hidden="true"></span><span data-i18n="readButton">اقرأ بنفسك</span></button>
+ </div>
+ <div id="readWrap" hidden>
+ <iframe id="readFrame" title="التلاوة" allow="microphone; autoplay; encrypted-media" style="width:100%;height:72vh;border:0;border-radius:16px;background:#fff;display:block"></iframe>
+ <button id="readClose" class="secondary-button" type="button" data-i18n="readClose">تم</button>
+ </div>
  <p class="status" id="playerStatus" role="status" data-i18n="playerIdle">التلاوة: مشاري العفاسي · Quran.com</p>
  <div class="session-actions"><button id="completeButton" class="secondary-button" disabled data-i18n="completeButton">خلصنا، نوّر فانوسي</button><span id="ayahCounter" class="muted small"></span></div>
  </div></div>
@@ -130,18 +139,9 @@
  <p class="status" id="actStatus" role="status"></p>
  </div>
 
- <div class="daily-card cert-card" id="certCard">
- <div class="section-heading"><div><p class="eyebrow" data-i18n="certKicker">شهادتك</p><h2 data-i18n="certTitle">شهادة رحلة رمضان</h2></div><span class="pill" id="certPill" data-i18n="certPillPreview">معاينة</span></div>
- <p class="muted small" id="certHint" data-i18n="certHint">اعرض شهادتك من دلوقتي. آخر يوم رمضان هتظهر باسمك ومعاها تكبيرات العيد.</p>
- <button id="certButton" class="primary-button" type="button" data-i18n="certButton">اعرض شهادتي</button>
- <a id="buntingButton" class="secondary-button decor-link" href="/decor-bunting" target="_blank" rel="noopener" data-i18n="certBunting">زينة رمضان للقص</a>
- </div>
 
- <a class="daily-card games-card" href="#games" data-view="games">
- <span class="games-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#8a6414" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M15.5 11.5h.01M18 13.5h.01"/></svg></span>
- <span class="games-titles"><span class="games-title">الألعاب</span><span class="games-sub">العب مع حكيم</span></span>
- <span class="games-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6" fill="none" stroke="#8a949c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
- </a>
+
+
 
  <a class="mini-lanterns" href="#lanterns" aria-label="فوانيسي"><span class="eyebrow" data-i18n="miniLanterns">فوانيسي</span><span id="miniLanterns" class="mini-row"></span></a>
  </section>
@@ -230,7 +230,7 @@
  </div>
  </div>
  <div id="tilawaFrameWrap" hidden>
- <iframe id="tilawaFrame" title="التلاوة" style="width:100%;height:80vh;border:0;border-radius:16px;background:#fff;display:block"></iframe>
+ <iframe id="tilawaFrame" title="التلاوة" allow="microphone; autoplay; encrypted-media" style="width:100%;height:80vh;border:0;border-radius:16px;background:#fff;display:block"></iframe>
  </div>
  </section>
 <section class="view" id="view-games" data-view="games" hidden>
@@ -242,9 +242,9 @@
  </div>
  </section>
 
- <footer><p data-i18n="footerNote">صُمّم للعيلة، يومًا بعد يوم </p><p class="footer-links"><a href="/privacy.html" data-i18n="privacy">الخصوصية</a><span>·</span><a href="/terms.html" data-i18n="terms">الشروط</a><span>·</span><a href="/credits.html" data-i18n="credits">المصادر</a></p></footer>
 
- <section class="cert-view" id="certView" hidden>
+
+ <section class="view cert-page" id="certView" data-view="cert" hidden>
  <div class="cert-box">
  <button class="cert-close" id="certClose" type="button" aria-label="اقفل">✕</button>
  <p class="eyebrow" id="certMode">معاينة</p>
@@ -264,12 +264,14 @@
  <p class="cert-line" id="certLine"></p>
  <p class="cert-date" id="certDate"></p>
  <button id="takbeerButton" class="secondary-button" type="button" data-i18n="certTakbeer">شغّل تكبيرات العيد</button>
+ <a id="buntingButton" class="secondary-button decor-link" href="/decor-bunting" target="_blank" rel="noopener" data-i18n="certBunting">زينة رمضان للقص</a>
  <button id="certPrint" class="primary-button" type="button" data-i18n="certPrint">اطبع الشهادة / احفظ PDF</button>
  <p class="cert-lock" id="certLock" data-i18n="certLockNote">الطباعة والحفظ PDF هيتفتحوا آخر يوم رمضان </p>
  <audio id="takbeerAudio" preload="none"></audio>
  <p class="status" id="certStatus"></p>
  </div>
  </section>
+  <footer><p data-i18n="footerNote">صُمّم للعيلة، يومًا بعد يوم </p><p class="footer-links"><a href="/privacy.html" data-i18n="privacy">الخصوصية</a><span>·</span><a href="/terms.html" data-i18n="terms">الشروط</a><span>·</span><a href="/credits.html" data-i18n="credits">المصادر</a></p></footer>
  </main>
  <script src="/companion.js" defer></script>
  <script src="/hakim-art.js" defer></script>

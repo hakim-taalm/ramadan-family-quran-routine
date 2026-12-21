@@ -362,16 +362,30 @@ html[data-theme="night"] .games-icon{background:#332c1b}
 #msgCard{display:none}
 #msgCard.show{display:block}
 
-/* nav: five destinations, one row at any phone width */
-.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
-.tabs a{min-width:0}
-.tabs a b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* nav: six destinations, one row at any phone width */
+.tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.tabs a{min-width:0;padding:8px 2px}
+.tabs a b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11.5px}
+.tabs a span svg{width:20px;height:20px}
 @media (max-width:380px){
-  .tabs{gap:4px;padding:5px}
-  .tabs a{padding:8px 2px}
-  .tabs a b{font-size:9.5px}
-  .tabs a span svg{width:19px;height:19px}
+  .tabs{gap:3px;padding:5px 4px}
+  .tabs a{padding:7px 1px;gap:1px}
+  .tabs a b{font-size:9px}
+  .tabs a span svg{width:18px;height:18px}
 }
+@media (max-width:330px){
+  .tabs a b{font-size:8.2px}
+  .tabs a span svg{width:16px;height:16px}
+}
+
+/* tilawa card: listen and read side by side */
+.dual-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dual-actions button{width:100%;padding:15px 8px;font-size:17px;border-radius:18px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px}
+.record-button{border:0;background:linear-gradient(160deg,#3d7a5c,#2f6b4f);color:#fff;font-weight:800;box-shadow:var(--shadow)}
+.record-button .rec-dot{width:12px;height:12px;border-radius:50%;background:#ff6b5b;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.record-button[aria-pressed="true"]{background:linear-gradient(160deg,#b4442f,#963726)}
+#readWrap{margin-top:14px}
+#readClose{width:100%;margin-top:10px;padding:14px;font-size:16px}
 
 /* header: drawn theme icon, and a title that wraps instead of truncating */
 .theme-ico{display:grid;place-items:center;line-height:0}
@@ -402,3 +416,28 @@ html[data-theme="night"] .join-dialog{background:#16212b}
 .join-modal input{width:100%;min-width:0}
 .join-modal .primary-button{width:100%}
 .join-modal h2,.join-modal p{overflow-wrap:anywhere}
+
+
+/* ===== v5: seven destinations, one scrollable row; certificate as a page ===== */
+.tabs{display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+  grid-template-columns:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;min-width:62px;padding:9px 8px;scroll-snap-align:center;border-radius:15px}
+/* ماسك خفيف على الطرفين: بيوضّح إن الشريط بيتزحلق بدل ما يبان مقصوص */
+.tabs{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
+.tabs a b{white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none;font-size:12px}
+.tabs a span svg{width:21px;height:21px}
+@media (max-width:380px){
+  .tabs{gap:5px;padding:5px}
+  .tabs a{min-width:60px;padding:8px 7px}
+  .tabs a b{font-size:11px}
+  .tabs a span svg{width:19px;height:19px}
+}
+
+/* certificate as a destination instead of a modal */
+.cert-page{position:static;inset:auto;z-index:auto;display:block;padding:0;background:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+.cert-page .cert-box{width:100%;max-width:520px;margin:0 auto}
+.cert-page .cert-close{display:none}

@@ -72,6 +72,10 @@
   }
 
   async function record(name, pct) {
+    // الصفحة الرئيسية بقت بتحسب النتيجة بنفسها (فانوس + تسجيل + مزامنة العيلة)
+    if (typeof window.noorTilawaDone === 'function') {
+      try { await window.noorTilawaDone(name, pct); statusEl.textContent = ''; return; } catch (e) { /* كمّل بالطريقة القديمة */ }
+    }
     const rec = { date: new Date().toISOString().slice(0, 10), surah: name, pct };
     saveLocal(rec);
     let joined = false;

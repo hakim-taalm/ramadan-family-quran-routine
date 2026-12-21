@@ -10,7 +10,7 @@ const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const DICT = {
  ar: {
  brandKicker: 'رمضان يجمعنا', appTitle: 'روتين القرآن العائلي', navAria: 'الشاشات',
- navChild: 'الطفل', navMother: 'الأم', navLanterns: 'الفوانيس', navBox: 'الصندوق', navGames: 'ألعاب',
+ navChild: 'الطفل', navMother: 'الأم', navLanterns: 'الفوانيس', navBox: 'الصندوق', navGames: 'الألعاب', navCert: 'شهادتك',
  nightMode: 'ليلى', dayMode: 'نهارى', themeAriaNight: 'حوّلى للوضع الليلى', themeAriaDay: 'حوّلى للوضع النهارى',
  langToggle: 'EN', greetKicker: 'كل يوم، صفحة جديدة معاً',
  hello: 'أهلًا يا {name} ', helloFamily: 'أهلًا يا عيلة {name} ', helloPlain: 'أهلًا يا عيلة ',
@@ -27,6 +27,11 @@ const DICT = {
  todayKicker: 'جلسة النهارده', todayTitle: 'نسمع القرآن سوا',
  versePlaceholder: 'اختاروا سورة لبدء الاستماع.', playButton: 'اسمع الآية',
  playerIdle: 'التلاوة: مشاري العفاسي · Quran.com', completeButton: 'خلصنا، نوّر فانوسي',
+ readButton: 'اقرأ بنفسك', readClose: 'تم',
+ readStarting: 'جارٍ تجهيز الميكروفون… اقرأ السورة بصوت واضح، وستُلوَّن الكلمات معك.',
+ readDone: 'أحسنت. سُجّلت السورة وأضاء فانوس اليوم.',
+ readLow: 'أتممت السورة، والنتيجة {p}٪. اقرأها مرة أخرى بصوت أوضح.',
+ readMic: 'الميكروفون مغلق. اسمح للموقع باستخدام الميكروفون ثم أعد المحاولة.',
  loadingSurahs: 'جاري تحميل السور', surahFallback: 'القرآن الكريم', ayah: 'الآية {n}',
  counter: '{i} / {t} آية', listening: 'بنستمع للآية سوا…', tapPlay: 'اضغطوا تاني لتشغيل الصوت.',
  noAudio: 'الصوت مش متاح للآية دي حاليًا.', surahDone: 'خلصتوا السورة، ما شاء الله!',
@@ -45,7 +50,7 @@ const DICT = {
  actQuranOk: 'اتنوّر فانوس جديد! ربنا يتقبل', actBusy: 'بنسجّل…', actFail: 'مش قادرين نسجّل دلوقتي. جرّب تاني.',
  miniLanterns: 'فوانيسي',
  dayKicker: 'فانوس النهارده', dayTitle: 'فانوسك النهارده', dayOf: '{n} من ٣',
- taskQuran: 'سمع سورة كاملة', taskPray: 'صلّى الصلوات الخمس', taskMsg: 'سمع رسالة ماما',
+ taskQuran: 'أتمّ سورة كاملة', taskPray: 'صلّى الصلوات الخمس', taskMsg: 'سمع رسالة ماما',
  prayTitle: 'صلوات اليوم', prayCount: '{n} من ٥', prayPick: 'اختر الصلاة التي صليتها', starsOne: 'نجمة', starsMany: '{n} نجمة', starsTotal: '{n} نجمة', fardStars: '{n} نجمة',
  prayFajr: 'الفجر', prayDhuhr: 'الظهر', prayAsr: 'العصر', prayMaghrib: 'المغرب', prayIsha: 'العشاء',
  actPrayOk2: 'سُجّلت صلاة {p}، تقبّل الله',
@@ -105,7 +110,7 @@ const DICT = {
  },
  en: {
  brandKicker: 'Ramadan brings us together', appTitle: 'Ramadan Family Quran Routine', navAria: 'Screens',
- navChild: 'Child', navMother: 'Mother', navLanterns: 'Lanterns', navBox: 'Box', navGames: 'Games',
+ navChild: 'Child', navMother: 'Mother', navLanterns: 'Lanterns', navBox: 'Box', navGames: 'Games', navCert: 'Your certificate',
  nightMode: 'Night', dayMode: 'Day', themeAriaNight: 'Switch to night mode', themeAriaDay: 'Switch to day mode',
  langToggle: 'ع', greetKicker: 'A new page together, every day',
  hello: 'Hello {name} ', helloFamily: 'Hello {name} family ', helloPlain: 'Hello family ',
@@ -121,6 +126,11 @@ const DICT = {
  leaveButton: 'Leave the family', leaveConfirm: 'Leave the family? The lanterns will disappear from this device.',
  todayKicker: "Today's session", todayTitle: "Let's listen together",
  versePlaceholder: 'Pick a surah to start listening.', playButton: 'Play the ayah',
+ readButton: 'Read it yourself', readClose: 'Done',
+ readStarting: 'Getting the microphone ready... Read the surah clearly and the words will colour as you go.',
+ readDone: 'Well done. The surah is recorded and today\'s lantern is lit.',
+ readLow: 'You finished, and the score was {p}%. Try again a little clearer.',
+ readMic: 'The microphone is blocked. Allow the site to use it, then try again.',
  playerIdle: 'Recitation: Mishary Alafasy · Quran.com', completeButton: 'We finished, light my lantern',
  loadingSurahs: 'Loading surahs', surahFallback: 'The Quran', ayah: 'Ayah {n}',
  counter: '{i} / {t} ayahs', listening: 'Listening together…', tapPlay: 'Tap play again to start the audio.',
@@ -140,7 +150,7 @@ const DICT = {
  actQuranOk: 'A new lantern is lit! May Allah accept it', actBusy: 'Saving…', actFail: "We couldn't save that. Try again.",
  miniLanterns: 'My lanterns',
  dayKicker: "Today's lantern", dayTitle: 'Your lantern today', dayOf: '{n} of 3',
- taskQuran: 'Listened to a full surah', taskPray: 'Prayed all five prayers', taskMsg: "Heard mum's message",
+ taskQuran: 'Completed a full surah', taskPray: 'Prayed all five prayers', taskMsg: "Heard mum's message",
  prayTitle: "Today's prayers", prayCount: '{n} of 5', prayPick: 'Choose the prayer you prayed', starsOne: 'star', starsMany: '{n} stars', starsTotal: '{n} stars', fardStars: '{n} stars',
  prayFajr: 'Fajr', prayDhuhr: 'Dhuhr', prayAsr: 'Asr', prayMaghrib: 'Maghrib', prayIsha: 'Isha',
  actPrayOk2: '{p} logged, may Allah accept',
@@ -314,14 +324,19 @@ $('themeToggle').addEventListener('click', () => { state.theme = state.theme ===
 $('langToggle').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; applyLang(); });
 
 /* ---------------- views ---------------- */
-const VIEWS = ['child', 'mother', 'lanterns', 'box', 'games', 'tilawa'];
+const VIEWS = ['child', 'mother', 'lanterns', 'box', 'games', 'tilawa', 'cert'];
 function showView() {
  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'child';
  document.querySelectorAll('.view').forEach(s => { s.hidden = s.dataset.view!== v; });
  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.view === v));
  document.body.dataset.view = v;
  window.scrollTo(0, 0);
+ const activeTab = document.querySelector('.tabs a.active');
+ if (activeTab && activeTab.scrollIntoView) {
+   try { activeTab.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) { /* تجاهل */ }
+ }
  if (v === 'mother' || v === 'child' || v === 'lanterns') refreshAll();
+ if (v === 'cert') { renderCertBody(); $('certStatus').textContent = ''; }
 }
 window.addEventListener('hashchange', showView);
 
@@ -752,6 +767,46 @@ player.addEventListener('ended', () => {
 });
 $('completeButton').addEventListener('click', completeSession);
 
+/* ---------------- tilawa: read it yourself (same engine as the tilawa page) ---------------- */
+function openReader() {
+  const n = Number(state.selected || $('surahSelect').value) || 1;
+  $('readFrame').src = `/tilawa/?embed=1&surah=${n}`;
+  $('readWrap').hidden = false;
+  $('readButton').setAttribute('aria-pressed', 'true');
+  $('playerStatus').textContent = t('readStarting');
+  try { $('readWrap').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* تجاهل */ }
+}
+function closeReader() {
+  $('readWrap').hidden = true;
+  $('readFrame').src = 'about:blank';
+  $('readButton').setAttribute('aria-pressed', 'false');
+}
+$('readButton').addEventListener('click', openReader);
+$('readClose').addEventListener('click', closeReader);
+
+// صفحة التلاوة المدمجة بتبعت النتيجة هنا بعد ما الطفل يخلص
+window.noorTilawaDone = async (name, pct) => {
+  const score = Number(pct) || 0;
+  const surahNo = Number(state.selected) || 1;
+  const total = state.verses.length || 1;
+  const childId = state.child ? state.child.childId : 'local';
+  state.log.push({ id: Date.now().toString(36), child: childId, date: getToday(), surah: surahNo, to: total, opened: false });
+  save('quran-routine-log', state.log);
+  // فانوس النهارده بينوّر على طول، مش مستني مزامنة السيرفر
+  const day = localDay();
+  if (score >= 50) day.quran = true;
+  renderBox(); renderLanterns(); renderAll();
+  if (score >= 50) {
+    $('playerStatus').textContent = t('readDone');
+    if (state.child) {
+      try { await postEvent('quran', name || surahName(surahNo)); } catch (e) { /* تجاهل */ }
+    }
+  } else {
+    $('playerStatus').textContent = t('readLow', { p: num(score) });
+  }
+};
+window.noorTilawaClose = closeReader;
+
 /* ---------------- family UI wiring ---------------- */
 $('createCodeButton').addEventListener('click', createFamily);
 $('newCodeButton').addEventListener('click', () => { if (confirm(t('newCodeConfirm'))) createFamily(); });
@@ -1032,8 +1087,7 @@ function certInit() {
  if (tb) tb.addEventListener('click', playTakbeer);
  const au = $('takbeerAudio');
  if (au) { au.addEventListener('play', takbeerLabel); au.addEventListener('pause', takbeerLabel); au.addEventListener('ended', takbeerLabel); }
- const view = $('certView');
- if (view) view.addEventListener('click', e => { if (e.target === view) closeCert(); });
+ // الشهادة بقت صفحة في شريط التنقّل، فمفيش قفل بالضغط على الخلفية
  const pick = $('certPickPhoto'), inp = $('certPhotoInput'), clr = $('certClearPhoto');
  if (pick && inp) {
  pick.addEventListener('click', () => inp.click());
