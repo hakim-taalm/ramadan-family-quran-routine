@@ -18,6 +18,12 @@
   body.embed .backfab{top:8px !important}
   body.embed .navbottom,body.embed .navbar,body.embed nav.bottom,body.embed .sitenav,body.embed .foot{display:none !important}
   body.embed .xapp{padding-bottom:12px !important}
+  /* جوه نور حكيم: «انتهيت» زرار أساسي أخضر زي باقي أزرار التطبيق، مش أحمر */
+  body.embed #finish{background:linear-gradient(160deg,#3d7a5c,#2f6b4f) !important;color:#fff !important;
+    border:0 !important;box-shadow:0 8px 20px #2f6b4f33 !important;font-weight:800}
+  body.embed #finish:active{transform:translateY(1px)}
+  body.embed #again,body.embed #other{width:100%;margin-top:10px}
+  body.embed #other{background:transparent !important;border:1px solid #cfd8d2 !important;color:#3d7a5c !important}
 </style>
 </head>
 <body>
@@ -144,7 +150,23 @@
 /* Noor Hakim bridge: tell the parent app when a reading is finished. */
 (function () {
   var params = new URLSearchParams(location.search);
-  if (params.has('embed')) document.body.classList.add('embed');
+  if (params.has('embed')) {
+    document.body.classList.add('embed');
+    // ارتفاع اللوحة يتبع المحتوى، وصفحة القراءة تبلّغ الأب إن التسجيل بدأ
+    setInterval(function () {
+      if (window.parent && window.parent !== window) {
+        var el = document.querySelector('.xapp') || document.body; window.parent.postMessage({ type: 'noor:tilawa-height', h: Math.ceil(el.getBoundingClientRect().height) }, location.origin);
+      }
+    }, 900);
+    var started = false;
+    setInterval(function () {
+      var r = document.querySelector('#s-read');
+      if (!started && r && r.classList.contains('on') && window.parent && window.parent !== window) {
+        started = true;
+        window.parent.postMessage({ type: 'noor:tilawa-started' }, location.origin);
+      }
+    }, 400);
+  }
   var sent = false;
   function digit(ch) { var i = '٠١٢٣٤٥٦٧٨٩'.indexOf(ch); return i < 0 ? ch : String(i); }
   function report() {

@@ -27,7 +27,7 @@ const DICT = {
  todayKicker: 'جلسة النهارده', todayTitle: 'نسمع القرآن سوا',
  versePlaceholder: 'اختاروا سورة لبدء الاستماع.', playButton: 'اسمع الآية',
  playerIdle: 'التلاوة: مشاري العفاسي · Quran.com', completeButton: 'خلصنا، نوّر فانوسي',
- readButton: 'اقرأ بنفسك', readClose: 'تم',
+ readButton: 'اقرأ بنفسك', readRecording: 'جارٍ التسجيل… اقرأ بصوت واضح، وستُلوَّن الكلمات معك.',
  readStarting: 'جارٍ تجهيز الميكروفون… اقرأ السورة بصوت واضح، وستُلوَّن الكلمات معك.',
  readDone: 'أحسنت. سُجّلت السورة وأضاء فانوس اليوم.',
  readLow: 'أتممت السورة، والنتيجة {p}٪. اقرأها مرة أخرى بصوت أوضح.',
@@ -49,12 +49,12 @@ const DICT = {
  actPrayOk: 'سُجّلت صلاتك، وأضاء فانوسك عند أمك', actMsgOk: 'وصلت ماما إنك سمعت الرسالة ',
  actQuranOk: 'اتنوّر فانوس جديد! ربنا يتقبل', actBusy: 'بنسجّل…', actFail: 'مش قادرين نسجّل دلوقتي. جرّب تاني.',
  miniLanterns: 'فوانيسي',
- dayKicker: 'فانوس النهارده', dayTitle: 'فانوسك النهارده', dayOf: '{n} من ٣',
- taskQuran: 'أتمّ سورة كاملة', taskPray: 'صلّى الصلوات الخمس', taskMsg: 'سمع رسالة ماما',
+ dayKicker: 'فانوس النهارده', dayTitle: 'فانوسك النهارده', dayOf: '{n} من ٢',
+ taskQuran: 'أتمّ سورة كاملة', taskPray: 'صلّى الصلوات الخمس',
  prayTitle: 'صلوات اليوم', prayCount: '{n} من ٥', prayPick: 'اختر الصلاة التي صليتها', starsOne: 'نجمة', starsMany: '{n} نجمة', starsTotal: '{n} نجمة', fardStars: '{n} نجمة',
  prayFajr: 'الفجر', prayDhuhr: 'الظهر', prayAsr: 'العصر', prayMaghrib: 'المغرب', prayIsha: 'العشاء',
  actPrayOk2: 'سُجّلت صلاة {p}، تقبّل الله',
- dayFull: 'فانوسك نوّر كامل ', dayTwo: 'ناقصك حاجة واحدة والفانوس يكمل', dayOne: 'ناقصك حاجتين والفانوس يكمل', dayOff: 'ابدأ واحدة من التلاتة وفانوسك ينوّر',
+ dayFull: 'فانوسك نوّر كامل ', dayTwo: 'ناقصك حاجة والفانوس يكمل', dayOff: 'ابدأ واحدة من الاتنين وفانوسك ينوّر',
  motherPray: 'صلّى {n} من ٥', motherSum: '{n} من {m}',
  certKicker: 'شهادتك', certTitle: 'شهادة رحلة رمضان', certPillPreview: 'معاينة', certPillToday: 'النهاردة',
  certHint: 'اعرض شهادتك من دلوقتي. آخر يوم رمضان هتظهر باسمك ومعاها تكبيرات العيد.',
@@ -126,7 +126,7 @@ const DICT = {
  leaveButton: 'Leave the family', leaveConfirm: 'Leave the family? The lanterns will disappear from this device.',
  todayKicker: "Today's session", todayTitle: "Let's listen together",
  versePlaceholder: 'Pick a surah to start listening.', playButton: 'Play the ayah',
- readButton: 'Read it yourself', readClose: 'Done',
+ readButton: 'Read it yourself', readRecording: 'Recording... read clearly and the words will colour as you go.',
  readStarting: 'Getting the microphone ready... Read the surah clearly and the words will colour as you go.',
  readDone: 'Well done. The surah is recorded and today\'s lantern is lit.',
  readLow: 'You finished, and the score was {p}%. Try again a little clearer.',
@@ -149,12 +149,12 @@ const DICT = {
  actPrayOk: 'Your prayer is logged and your lantern is lit for your mother', actMsgOk: 'Mum knows you heard her message ',
  actQuranOk: 'A new lantern is lit! May Allah accept it', actBusy: 'Saving…', actFail: "We couldn't save that. Try again.",
  miniLanterns: 'My lanterns',
- dayKicker: "Today's lantern", dayTitle: 'Your lantern today', dayOf: '{n} of 3',
- taskQuran: 'Completed a full surah', taskPray: 'Prayed all five prayers', taskMsg: "Heard mum's message",
+ dayKicker: "Today's lantern", dayTitle: 'Your lantern today', dayOf: '{n} of 2',
+ taskQuran: 'Completed a full surah', taskPray: 'Prayed all five prayers',
  prayTitle: "Today's prayers", prayCount: '{n} of 5', prayPick: 'Choose the prayer you prayed', starsOne: 'star', starsMany: '{n} stars', starsTotal: '{n} stars', fardStars: '{n} stars',
  prayFajr: 'Fajr', prayDhuhr: 'Dhuhr', prayAsr: 'Asr', prayMaghrib: 'Maghrib', prayIsha: 'Isha',
  actPrayOk2: '{p} logged, may Allah accept',
- dayFull: 'Your lantern is fully lit', dayTwo: 'One more thing for the full lantern', dayOne: 'Two more things for the full lantern', dayOff: 'Do one of the three and your lantern lights up',
+ dayFull: 'Your lantern is fully lit', dayTwo: 'One more thing for the full lantern', dayOff: 'Do one of the two and your lantern lights up',
  motherPray: 'Prayed {n} of 5', motherSum: '{n} of {m}',
  certKicker: 'Your certificate', certTitle: 'The Ramadan journey certificate', certPillPreview: 'Preview', certPillToday: 'Today',
  certHint: 'Preview your certificate now. On the last day of Ramadan it appears with your name and the Eid takbeer.',
@@ -258,7 +258,8 @@ function scoreFrom(events, childId) {
  const keys = new Set(prays.map(e => String(e.detail || '').toLowerCase()).filter(Boolean));
  const prayCount = Math.min(5, keys.size ? keys.size : prays.length);
  const message = evs.some(e => e.type === 'message');
- const level = (quran ? 1 : 0) + (prayCount >= 5 ? 1 : 0) + (message ? 1 : 0);
+ // الفانوس بشرطين: سورة كاملة + الصلوات الخمس
+ const level = (quran ? 1 : 0) + (prayCount >= 5 ? 1 : 0);
  return { quran, prayCount, prayKeys: keys, message, level };
 }
 function localDay() {
@@ -281,7 +282,7 @@ function childScore() {
  const prayCount = Math.min(5, Math.max(base.prayCount, keys.size));
  const quran = base.quran || d.quran;
  const message = base.message || d.message;
- const level = (quran ? 1 : 0) + (prayCount >= 5 ? 1 : 0) + (message ? 1 : 0);
+ const level = (quran ? 1 : 0) + (prayCount >= 5 ? 1 : 0);
  return { quran, prayCount, prayKeys: keys, message, level };
 }
 function taskRow(done, label) {
@@ -561,11 +562,11 @@ function renderPrayRow() {
 function renderDay() {
  const sc = childScore();
  const lamp = $('dayLamp');
- if (lamp) { lamp.className = 'day-lamp lvl-' + sc.level; lamp.replaceChildren(); lamp.append(lampSVG('lamp-svg')); }
+ if (lamp) { lamp.className = 'day-lamp lvl-' + (sc.level >= 2 ? 3 : sc.level); lamp.replaceChildren(); lamp.append(lampSVG('lamp-svg')); }
  const tasks = $('dayTasks');
- if (tasks) tasks.replaceChildren(taskRow(sc.quran, t('taskQuran')), taskRow(sc.prayCount >= 5, t('taskPray') + ' \u00b7 ' + t('prayCount', { n: num(sc.prayCount) })), taskRow(sc.message, t('taskMsg')));
+ if (tasks) tasks.replaceChildren(taskRow(sc.quran, t('taskQuran')), taskRow(sc.prayCount >= 5, t('taskPray') + ' \u00b7 ' + t('prayCount', { n: num(sc.prayCount) })));
  if ($('dayScorePill')) $('dayScorePill').textContent = t('dayOf', { n: num(sc.level) });
- if ($('dayHint')) $('dayHint').textContent = sc.level === 3 ? t('dayFull') : sc.level === 2 ? t('dayTwo') : sc.level === 1 ? t('dayOne') : t('dayOff');
+ if ($('dayHint')) $('dayHint').textContent = sc.level >= 2 ? t('dayFull') : sc.level === 1 ? t('dayTwo') : t('dayOff');
 }
 function renderMini() {
  const sc = childScore();
@@ -582,12 +583,12 @@ function renderLanterns() {
  lampBox.append(lampSVG('lamp-svg'));
  left.append(lampBox, el('span', 'big-score', t('dayOf', { n: num(sc.level) })));
  const list = el('ul', 'day-tasks');
- list.append(taskRow(sc.quran, t('taskQuran')), taskRow(sc.prayCount >= 5, t('taskPray') + ' \u00b7 ' + t('prayCount', { n: num(sc.prayCount) })), taskRow(sc.message, t('taskMsg')));
+ list.append(taskRow(sc.quran, t('taskQuran')), taskRow(sc.prayCount >= 5, t('taskPray') + ' \u00b7 ' + t('prayCount', { n: num(sc.prayCount) })));
  g.append(left, list);
  const who = childOfDevice();
  $('lanternOwner').textContent = who ? who.name : '';
- $('lanternTitle').textContent = sc.level === 3 ? t('dayFull') : sc.level === 2 ? t('dayTwo') : sc.level === 1 ? t('dayOne') : t('lanternNone');
- $('lanternSub').textContent = sc.level === 3 ? t('lanternSubOn') : t('dayOff');
+ $('lanternTitle').textContent = sc.level >= 2 ? t('dayFull') : sc.level === 1 ? t('dayTwo') : t('lanternNone');
+ $('lanternSub').textContent = sc.level >= 2 ? t('lanternSubOn') : t('dayOff');
 }
 function renderMother() {
  const code = state.mother && state.mother.code;
@@ -613,7 +614,6 @@ function renderMother() {
  const chips = el('div', 'child-chips');
  chips.append(el('span', 'mini-chip' + (sc.quran ? ' on' : ''), t('taskQuran')));
  chips.append(el('span', 'mini-chip' + (sc.prayCount >= 5 ? ' on' : ''), t('motherPray', { n: num(sc.prayCount) })));
- chips.append(el('span', 'mini-chip' + (sc.message ? ' on' : ''), t('taskMsg')));
  row.append(chips);
  if (last) {
  const what = last.type === 'quran' && last.detail ? activityLabel(last.type) + ' · ' + last.detail : activityLabel(last.type);
@@ -621,7 +621,7 @@ function renderMother() {
  }
  box.append(row);
  }
- $('streakCount').textContent = t('motherSum', { n: num(sum), m: num(kids.length * 3) });
+ $('streakCount').textContent = t('motherSum', { n: num(sum), m: num(kids.length * 2) });
  $('progressSummary').textContent = kids.length ? t('syncLive') : t('kidsEmpty');
  const cur = state.remoteM && state.remoteM.message;
  $('currentMessage').textContent = cur && cur.text ? t('msgCurrent', { text: cur.text }) : '';
@@ -782,7 +782,6 @@ function closeReader() {
   $('readButton').setAttribute('aria-pressed', 'false');
 }
 $('readButton').addEventListener('click', openReader);
-$('readClose').addEventListener('click', closeReader);
 
 // صفحة التلاوة المدمجة بتبعت النتيجة هنا بعد ما الطفل يخلص
 window.noorTilawaDone = async (name, pct) => {
@@ -805,6 +804,7 @@ window.noorTilawaDone = async (name, pct) => {
     $('playerStatus').textContent = t('readLow', { p: num(score) });
   }
 };
+window.noorTilawaStarted = () => { $('playerStatus').textContent = t('readRecording'); };
 window.noorTilawaClose = closeReader;
 
 /* ---------------- family UI wiring ---------------- */

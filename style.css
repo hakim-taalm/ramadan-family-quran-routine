@@ -385,7 +385,6 @@ html[data-theme="night"] .games-icon{background:#332c1b}
 .record-button .rec-dot{width:12px;height:12px;border-radius:50%;background:#ff6b5b;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
 .record-button[aria-pressed="true"]{background:linear-gradient(160deg,#b4442f,#963726)}
 #readWrap{margin-top:14px}
-#readClose{width:100%;margin-top:10px;padding:14px;font-size:16px}
 
 /* header: drawn theme icon, and a title that wraps instead of truncating */
 .theme-ico{display:grid;place-items:center;line-height:0}

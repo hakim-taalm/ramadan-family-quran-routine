@@ -96,6 +96,20 @@
   window.addEventListener('message', (e) => {
     if (e.origin !== location.origin) return;
     const d = e.data || {};
+    if (d.type === 'noor:tilawa-height') {
+      const f = document.getElementById('readFrame');
+      const h = Number(d.h) || 0;
+      if (f && h > 0) f.style.height = Math.max(420, Math.min(980, h + 8)) + 'px';
+      return;
+    }
+    if (d.type === 'noor:tilawa-started') {
+      if (typeof window.noorTilawaStarted === 'function') window.noorTilawaStarted();
+      return;
+    }
+    if (d.type === 'noor:tilawa-close') {
+      if (typeof window.noorTilawaClose === 'function') window.noorTilawaClose();
+      return;
+    }
     if (d.type !== 'noor:tilawa-done') return;
     record(d.name || '', Number(d.pct) || 0);
   });

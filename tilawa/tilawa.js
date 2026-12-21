@@ -576,7 +576,14 @@ function wire() {
   $('#start').addEventListener('click', startReading);
   $('#finish').addEventListener('click', finishReading);
   $('#again').addEventListener('click', () => { prepare(); });
-  $('#other').addEventListener('click', () => show('s-pick'));
+  $('#other').addEventListener('click', () => {
+    // جوه نور حكيم: «تم» بيقفل لوحة القراءة ويرجّع الطفل للبطاقة
+    if (state.embed) {
+      if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'noor:tilawa-close' }, location.origin);
+      return;
+    }
+    show('s-pick');
+  });
   $('#back').addEventListener('click', () => (state.embed ? prepare() : show('s-pick')));
 }
 
@@ -613,7 +620,7 @@ function applyEmbedParams() {
   const back = $('#back');
   if (back) back.textContent = 'حاول مرة أخرى';
   const other = $('#other');
-  if (other) other.style.display = 'none';
+  if (other) { other.textContent = 'تم'; other.style.display = ''; }
   const again = $('#again');
   if (again) again.textContent = 'اقرأ تاني';
   setTimeout(() => { prepare(); }, 80);
