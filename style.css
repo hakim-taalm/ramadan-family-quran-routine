@@ -441,3 +441,9 @@ html[data-theme="night"] .join-dialog{background:#16212b}
   -webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
 .cert-page .cert-box{width:100%;max-width:520px;margin:0 auto}
 .cert-page .cert-close{display:none}
+
+
+/* ===== صفحة الألعاب: عنوان «جزيرة الألعاب» في بوكس مستقل تحت الألعاب ===== */
+.games-island-card{margin-top:14px}
+.games-island-card .section-heading{margin-bottom:6px}
+.games-island-card .games-foot{margin:10px 0 0}
